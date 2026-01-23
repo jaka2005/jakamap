@@ -7,6 +7,9 @@ dependencies {
     implementation(libs.kotlin.reflect)
 }
 
+group = "fun.j2k"
+version = "0.1.1"
+
 mavenPublishing {
     publishToMavenCentral()
 
