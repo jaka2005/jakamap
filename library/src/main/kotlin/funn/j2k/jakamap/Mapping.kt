@@ -1,3 +1,4 @@
+@file:JvmName("Mapping")
 package funn.j2k.jakamap
 
 import funn.j2k.jakamap.annotations.Name
@@ -26,6 +27,10 @@ fun <T : Any> toDto(cls: KClass<T>, valueSource: ValueSource): T {
     val args = mappings.params.associateWith { mapping -> valueSource.get(mapping.rawName) }
 
     return mappings.constructor.invoke(args)
+}
+
+fun <T : Any> toDto(cls: Class<T>, valueSource: ValueSource): T {
+    return toDto(cls.kotlin, valueSource)
 }
 
 // TODO: maybe add strategy as way to override this function
