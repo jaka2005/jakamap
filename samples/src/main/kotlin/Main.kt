@@ -1,15 +1,17 @@
 package funn.j2k.samples
 
-import funn.j2k.jakamap.Mapping
+import funn.j2k.jakamap.toDto
+import funn.j2k.jakamap.toParams
 
 fun main() {
     val map = mutableMapOf<String, Any?>()
-    val mapping = Mapping(
-        valueSource = { key -> map[key] },
+    toParams(
+        TestRecord(69, "six"),
         sourceTarget = { key, value -> map[key] = value }
     )
-
-    mapping.toParams(TestRecord(69, "six"))
-    println(mapping.toDto(TestDataClass::class))
+    println(toDto(
+        TestRecord::class.java,
+        valueSource = { key -> map[key] }
+    ))
     println(map)
 }
